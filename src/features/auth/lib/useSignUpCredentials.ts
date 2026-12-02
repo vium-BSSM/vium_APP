@@ -15,7 +15,7 @@ export const useSignUpCredentials = () => {
     return true;
   };
 
-  const submit = (email: string, password: string, passwordConfirm: string) => {
+  const submit = (email: string, password: string, passwordConfirm: string, isAgreed: boolean) => {
     if (!checkEmail(email)) return false;
 
     if (password.length < PASSWORD_MIN_LENGTH) {
@@ -28,6 +28,12 @@ export const useSignUpCredentials = () => {
     }
     if (password !== passwordConfirm) {
       Alert.alert('알림', '비밀번호가 일치하지 않습니다.');
+      return false;
+    }
+
+    // 동의 없이는 가입 정보를 저장하지 않으므로 다음 단계의 가입·토큰 발급도 진행되지 않음
+    if (!isAgreed) {
+      Alert.alert('알림', '필수 약관에 모두 동의해주세요.');
       return false;
     }
 

@@ -26,6 +26,9 @@ const RootNavigator = () => {
 
       <Stack.Screen name="index" />
       <Stack.Screen name="debug" />
+      {/* 약관은 로그인 여부와 관계없이 볼 수 있음 */}
+      <Stack.Screen name="terms" />
+      <Stack.Screen name="privacy" />
     </Stack>
   );
 };

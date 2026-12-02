@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Text, Pressable, ScrollView } from 'react-native';
 import { Alert } from '@/shared/lib/alert';
+import { useAgreement } from '../lib/useAgreement';
 import { useSignUpCredentials } from '../lib/useSignUpCredentials';
 import { Button } from '@/shared/ui/Button';
 import { InputBox } from '@/shared/ui/InputBox';
+import { AgreementSection } from '../ui/AgreementSection';
 import { router } from 'expo-router';
 import { AppHeader, PageTitle } from '@/shared/ui';
 
@@ -11,10 +13,11 @@ export const SignUpPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
+  const { checked, isAllChecked, toggle, toggleAll } = useAgreement();
   const { checkEmail, submit } = useSignUpCredentials();
 
   const handleSignUp = () => {
-    if (!submit(email, password, passwordConfirm)) return;
+    if (!submit(email, password, passwordConfirm, isAllChecked)) return;
     router.push('/profile');
   };
 
@@ -26,13 +29,19 @@ export const SignUpPage = () => {
 
   return (
     <View className="flex-1 bg-white">
-      <View className="flex-1 px-screen md:px-10 lg:px-20 pt-[161px] items-center">
+      {/* 약관을 펼쳤을 때 작은 화면에서 하단 버튼과 겹치지 않도록 스크롤 */}
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-screen md:px-10 lg:px-20 pt-[161px] pb-2 items-center"
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         <View className="absolute top-0 left-0 right-0">
           <AppHeader />
         </View>
         <View className="w-full max-w-[480px]">
           <View>
-            <PageTitle className="mb-[67px]">
+            <PageTitle className="mb-[40px]">
               어서오세요,{'\n'}비움이 처음이신가요?
             </PageTitle>
 
@@ -83,12 +92,20 @@ export const SignUpPage = () => {
                   textContentType="newPassword"
                 />
               </View>
+              <View className="mt-5 pt-3 border-t border-neutral-50">
+                <AgreementSection
+                  checked={checked}
+                  isAllChecked={isAllChecked}
+                  onToggle={toggle}
+                  onToggleAll={toggleAll}
+                />
+              </View>
             </View>
           </View>
         </View>
-      </View>
+      </ScrollView>
 
-      <View className="w-full items-center pb-[100px]">
+      <View className="w-full items-center pt-2 pb-[100px]">
         <View className="flex-row items-center mb-2">
           <Text className="text-text14 md:text-text15 text-text-300 font-sans">
             이미 계정이 있나요?{' '}
