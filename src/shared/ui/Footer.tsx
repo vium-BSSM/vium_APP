@@ -1,12 +1,11 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Constants from 'expo-constants';
-import { Alert } from '@/shared/lib/alert';
+import { useRouter } from 'expo-router';
 
 export interface FooterLink {
   label: string;
-  // 없으면 '준비 중' 안내
-  onPress?: () => void;
+  href: string;
 }
 
 interface FooterProps {
@@ -14,11 +13,14 @@ interface FooterProps {
   className?: string;
 }
 
-// TODO: 이용약관·개인정보처리방침 페이지가 생기면 onPress에 연결
-const DEFAULT_LINKS: FooterLink[] = [{ label: '이용약관' }, { label: '개인정보처리방침' }];
+const DEFAULT_LINKS: FooterLink[] = [
+  { label: '이용약관', href: '/terms' },
+  { label: '개인정보처리방침', href: '/privacy' },
+];
 
 /** 화면 맨 아래 약관 링크 + 앱 버전 */
 export const Footer: React.FC<FooterProps> = ({ links = DEFAULT_LINKS, className = '' }) => {
+  const router = useRouter();
   const version = Constants.expoConfig?.version;
 
   return (
@@ -28,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ links = DEFAULT_LINKS, className
           <React.Fragment key={link.label}>
             {index > 0 && <Text className="text-text14 font-sans text-text-300">·</Text>}
             <Pressable
-              onPress={link.onPress ?? (() => Alert.alert('준비 중', `${link.label}은(는) 곧 준비돼요.`))}
+              onPress={() => router.push(link.href as any)}
               hitSlop={8}
               accessibilityRole="link"
             >

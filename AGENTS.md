@@ -12,6 +12,7 @@ Code is grouped by **feature (domain)**. Routing lives in `app/` (Expo Router), 
 app/                              # Expo Router routes ONLY (render a screen, nothing else)
 ├── _layout.tsx                   # Root Stack + Stack.Protected (login guard)
 ├── index.tsx                     # Redirect: logged in → /main, else → /splash
+├── terms.tsx, privacy.tsx         # 약관 (로그인 여부와 무관하게 접근)
 ├── debug.tsx                     # Component showcase (/debug)
 ├── (auth)/                       # Logged-out only: splash, login, signUp, profile
 └── (tabs)/                       # Logged-in only, bottom tab bar
@@ -24,7 +25,7 @@ app/                              # Expo Router routes ONLY (render a screen, no
 
 src/
 ├── features/
-│   └── {feature}/                # auth, home, fridge, recipe, report, account
+│   └── {feature}/                # auth, home, fridge, recipe, report, account, legal
 │       ├── api/                  # API calls (apiClient)
 │       ├── lib/                  # Hooks, stores, mappers, utils
 │       ├── types/                # Feature types (API request/response, UI models)
